@@ -1,0 +1,22 @@
+﻿@model IEnumerable<MyApp.Models.ContentProviderCourse>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_LayoutContentProvider.cshtml";
+}
+
+<h2>My Courses</h2>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">@item.course.CourseName</h5>
+                   
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,103 @@
+﻿@model List<MyApp.Models.Lesson>
+
+@{
+    ViewData["Title"] = "Lesson Details";
+    var courseName = ViewBag.CourseName as string ?? "Course";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center fw-bold my-5">Lessons in @courseName</h2>
+
+@if (Model.Any())
+{
+    <div class="accordion" id="LessonAccordion">
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            var lesson = Model[i];
+            var collapseId = $"collapse{i}";
+            var headingId = $"heading{i}";
+            var isFirst = i == 0;
+            var showClass = isFirst ? "show" : "";
+            var collapsedClass = isFirst ? "" : "collapsed";
+            var expanded = isFirst ? "true" : "false";
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="@headingId">
+                    <button class="accordion-button @collapsedClass" type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#@collapseId"
+                            aria-expanded="@expanded"
+                            aria-controls="@collapseId">
+                        @lesson.LessonTitle
+                    </button>
+                </h2>
+                <div id="@collapseId" class="accordion-collapse collapse @showClass"
+                     aria-labelledby="@headingId"
+                     data-bs-parent="#LessonAccordion">
+                    <div class="accordion-body">
+                        <p><strong>Description:</strong> @lesson.LessonDescription</p>
+
+                        @if (!string.IsNullOrEmpty(lesson.DocumentPath))
+                        {
+                            <p><strong>Document:</strong> <a href="@Url.Content(lesson.DocumentPath)" target="_blank">Download</a></p>
+                        }
+
+                        @if (!string.IsNullOrEmpty(lesson.VideoPath))
+                        {
+                            <p><strong>Video:</strong></p>
+                            <video width="100%" height="300" controls>
+                                <source src="@Url.Content(lesson.VideoPath)" type="video/mp4" />
+                                Your browser does not support the video tag.
+                            </video>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="text-center mt-4">
+        <a asp-controller="User" asp-action="Register" class="btn btn-primary">View More Lessons</a>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning text-center mt-5">No Lessons available for this course.</div>
+}
+
+<style>
+    .accordion-button {
+        background: linear-gradient(to right, #4f46e5, #06b6d4);
+        color: white;
+        font-weight: 600;
+        transition: background 0.3s ease;
+    }
+
+        .accordion-button:hover {
+            background: linear-gradient(to right, #4338ca, #0ea5e9);
+            color: #fff;
+        }
+
+    .accordion-item {
+        border: 1px solid #dee2e6;
+        border-radius: 0.5rem;
+        margin-bottom: 1rem;
+        box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05);
+    }
+
+    .accordion-body {
+        background-color: #fdfdfd;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    .btn-primary {
+        background-color: #4f46e5;
+        border-color: #4f46e5;
+    }
+
+        .btn-primary:hover {
+            background-color: #4338ca;
+            border-color: #4338ca;
+        }
+</style>

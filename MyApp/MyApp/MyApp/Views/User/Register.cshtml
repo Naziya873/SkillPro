@@ -1,0 +1,114 @@
+﻿@model MyApp.Models.User
+
+@{
+    ViewData["Title"] = "Register";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center mt-4">Create Your Account</h2>
+<h5 class="text-center text-muted">Register below to get started</h5>
+<hr />
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <form asp-action="Register" method="post" class="card p-4 shadow-lg rounded-4">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="FirstName" class="form-label"></label>
+                <input asp-for="FirstName" class="form-control" placeholder="Enter your first name" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="LastName" class="form-label"></label>
+                <input asp-for="LastName" class="form-control" placeholder="Enter your last name" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3 position-relative">
+                <label asp-for="Email" class="form-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                    <input type="email" asp-for="Email" class="form-control" placeholder="Enter your email address" />
+                </div>
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Mobile" class="form-label"></label>
+                <input  asp-for="Mobile" maxlength="10" class="form-control" placeholder="Enter your mobile number" />
+                <span asp-validation-for="Mobile" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="UserId" class="form-label"></label>
+                <input asp-for="UserId" class="form-control" placeholder="Choose a username" />
+                <span asp-validation-for="UserId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3 position-relative">
+                <label asp-for="Password" class="form-label"></label>
+                <div class="input-group" id="show_hide_password">
+                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                    <input type="password" asp-for="Password" type="password" class="form-control" placeholder="Create a password" />
+                    <span class="input-group-text">
+                        <a href="#" onclick="togglePassword()" class="text-decoration-none text-muted">
+                            <i id="toggleIcon" class="bi bi-eye-slash"></i>
+                        </a>
+                    </span>
+                </div>
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="RoleId" class="form-label">Role Name</label>
+                <select asp-for="RoleId" class="form-select" asp-items="ViewBag.RoleId"></select>
+            </div>
+
+            <div class="d-grid">
+                <input type="submit" value="Register" class="btn btn-primary" />
+            </div>
+
+           
+        </form>
+    </div>
+</div>
+
+<style>
+    .form-label {
+        color: #212529;
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    .form-control::placeholder {
+        color: #999;
+        font-style: italic;
+        font-size: 0.9rem;
+    }
+
+    .form-control:focus {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.25);
+    }
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function togglePassword() {
+            var passwordInput = document.querySelector('input[name="Password"]');
+            var icon = document.getElementById("toggleIcon");
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                icon.classList.remove("bi-eye-slash");
+                icon.classList.add("bi-eye");
+            } else {
+                passwordInput.type = "password";
+                icon.classList.remove("bi-eye");
+                icon.classList.add("bi-eye-slash");
+            }
+        }
+    </script>
+}

@@ -1,0 +1,68 @@
+﻿@model MyApp.Models.User
+@{
+    ViewData["Title"] = "Login";
+
+}
+
+<h2 class="text-center mt-4">Welcome Back</h2>
+<h5 class="text-center text-muted">Login to your account</h5>
+<hr />
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+        <form asp-action="ValidateUser" method="post" class="card p-4 shadow-lg rounded-4">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3 position-relative">
+                <label asp-for="Email" class="form-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                    <input asp-for="Email" class="form-control" placeholder="Enter your email" />
+                </div>
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3 position-relative">
+                <label asp-for="Password" class="form-label"></label>
+                <div class="input-group" id="show_hide_password">
+                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                    <input asp-for="Password" type="password" class="form-control" placeholder="Enter your password" />
+                    <span class="input-group-text">
+                        <a href="#" onclick="togglePassword()" class="text-decoration-none text-muted">
+                            <i id="toggleIcon" class="bi bi-eye-slash"></i>
+                        </a>
+                    </span>
+                </div>
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="d-grid">
+                <input type="submit" value="Login" class="btn btn-primary" />
+            </div>
+
+            <div class="mt-3 text-center">
+                <a asp-action="Register" class="link-primary">New User? Register here</a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function togglePassword() {
+            var passwordInput = document.querySelector('input[name="Password"]');
+            var icon = document.getElementById("toggleIcon");
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                icon.classList.remove("bi-eye-slash");
+                icon.classList.add("bi-eye");
+            } else {
+                passwordInput.type = "password";
+                icon.classList.remove("bi-eye");
+                icon.classList.add("bi-eye-slash");
+            }
+        }
+    </script>
+}

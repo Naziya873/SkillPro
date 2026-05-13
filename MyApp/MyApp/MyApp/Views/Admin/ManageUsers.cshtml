@@ -1,0 +1,70 @@
+﻿@model List<MyApp.Models.User>
+@{
+    ViewData["Title"] = "Manageuser";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="text-primary">Manage Users</h2>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>UserId</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Content Provider Details</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var luser in Model)
+        {
+            <tr>
+                <td>@luser.UserId</td>
+                <td>@luser.Email</td>
+                <td>@luser.role.RoleName</td>
+                <td>
+                    @if (luser.Status)
+                    {
+                        <span class="badge bg-success">Active</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Inactive</span>
+                    }
+                </td>
+                <td>
+                    @if (luser.contentProviders != null && luser.contentProviders.Count > 0)
+                    {
+                        <ul>
+                            @foreach (var cp in luser.contentProviders)
+                            {
+                                <li>
+                                    
+                                    Experience: @cp.CPExperience <br />
+                                    SkillSet: @cp.SkillSet <br />
+                                    Education: @cp.Education
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <span>No Content Provider Data</span>
+                    }
+                </td>
+                <td>
+                    @if (luser.Status)
+                    {
+                        <a asp-action="DeactivateUser" asp-route-id="@luser.Id" class="btn btn-danger btn-sm">Deactivate</a>
+                    }
+                    else
+                    {
+                        <a asp-action="Approve" asp-route-id="@luser.Id" class="btn btn-success btn-sm">Approve</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

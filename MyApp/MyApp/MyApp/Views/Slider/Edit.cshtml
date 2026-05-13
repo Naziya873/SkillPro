@@ -1,0 +1,52 @@
+﻿@model MyApp.Models.Slider
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h1>Edit</h1>
+
+<h4>Slider</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="SliderId" />
+            <div class="form-group">
+                <label class="control-label">Select Slider Image</label>
+                <input type="file" name="SliderImage" class="form-control" onchange="DisplayImage(event)" />
+                <span asp-validation-for="SliderImagePath" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="control-label"> Selected Slider Image</label>
+                <img id="SliderImagePreview" class="form-control" widht="600" height="150" />
+
+            </div>
+            <div class="form-group">
+                <label asp-for="DisplayOrderNo" class="control-label"></label>
+                <input asp-for="DisplayOrderNo" class="form-control" />
+                <span asp-validation-for="DisplayOrderNo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+<script type="text/javascript">
+    var DisplayImage = function(event){
+        console.log(event.target.value);
+        var previewImage = document.getElementById("SliderImagePreview");
+        console.log(event.target.files[0]);
+        previewImage.src = URL.createObjectURL(event.target.files[0]);
+    }
+</script>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

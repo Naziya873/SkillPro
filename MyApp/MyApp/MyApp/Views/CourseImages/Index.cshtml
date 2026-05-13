@@ -1,0 +1,46 @@
+﻿@model IEnumerable<MyApp.Models.CourseImage>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="text-primary">Create Course Images</h2>
+        <a asp-action="Create" class="btn btn-success">+ Create New</a>
+    </div>
+    <div class="table-responsive">
+        <table class=" table table-striped table-hover align-middle">
+            <thead class="table-dark">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.CourseImagePath)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.course)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                <img src="@Url.Content(item.CourseImagePath)" width="150" height="200"/>
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.course.CourseName)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.CourseImageId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.CourseImageId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.CourseImageId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+</div>

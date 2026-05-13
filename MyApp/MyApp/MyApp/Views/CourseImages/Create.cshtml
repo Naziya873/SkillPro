@@ -1,0 +1,55 @@
+﻿@model MyApp.Models.CourseImage
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h1>Create</h1>
+
+<h4>CourseImage</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+           
+            <div class="form-group">
+                <label asp-for="CourseId" class="control-label">CourseName</label>
+                <select asp-for="CourseId" class="form-control" asp-items="ViewBag.CourseId"></select>
+            </div>
+            <div class="form-group">
+                <label class="control-label">Select Course Image</label>
+                <input type="file" name="courselogo" class="form-control" onchange="displayImg(event)" />
+                <span asp-validation-for="courselogo" class="text-danger" /></span>
+            </div>
+            <div class="form-group">
+                <label class="control-label">Selected Course Img</label>
+                <img id="courseimage" class="form-control" width="300" height="400" />
+            </div>
+           
+            
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+<script type="text/javascript">
+    var displayImg=function(event)
+    {
+     console.log(event.target.value);
+     var previewImg=document.getElementById("courseimage");
+     console.log(event.target.files[0]);
+     previewImg.src=URL.createObjectURL(event.target.files[0]);
+    }
+
+</script>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

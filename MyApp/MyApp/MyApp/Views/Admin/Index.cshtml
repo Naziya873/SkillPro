@@ -1,0 +1,135 @@
+﻿@model IEnumerable<MyApp.Models.SubSubScription>
+@using Newtonsoft.Json
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+
+    var userRoles = ViewBag.UserRoles as IEnumerable<dynamic>;
+    var labelsJson = "[]";
+    var dataJson = "[]";
+
+    if (userRoles != null)
+    {
+        labelsJson = JsonConvert.SerializeObject(userRoles.Select(r => (string)r.Role).ToList());
+        dataJson = JsonConvert.SerializeObject(userRoles.Select(r => (int)r.Count).ToList());
+    }
+}
+
+<div class="container-fluid px-4 mt-4">
+    <h2 class="mb-4 text-primary">Admin Dashboard</h2>
+
+    <!-- Summary Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white p-3 shadow-sm">
+                <h6>Total Users</h6>
+                <h3>@ViewBag.TotalUsers</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white p-3 shadow-sm">
+                <h6>Total Courses</h6>
+                <h3>@ViewBag.TotalCourses</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white p-3 shadow-sm">
+                <h6>Subscribers</h6>
+                <h3>@ViewBag.TotalSubscribers</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-white p-3 shadow-sm">
+                <h6>Content Providers</h6>
+                <h3>@ViewBag.TotalContentProviders</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart and Table Side by Side -->
+    <div class="row g-4">
+        <!-- User Role Distribution Chart -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">User Role Distribution</h5>
+                    <canvas id="RoleChart" style="height: 300px;"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Subscribers Table -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Recent Subscribers</h5>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>@Html.DisplayNameFor(model => model.subscription)</th>
+                                    <th>@Html.DisplayNameFor(model => model.user)</th>
+                                    <th>@Html.DisplayNameFor(model => model.DateOfSubscription)</th>
+                                    <th>@Html.DisplayNameFor(model => model.ExpiryDate)</th>
+                                    <th>@Html.DisplayNameFor(model => model.Status)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@Html.DisplayFor(modelItem => item.subscription.SubscriptionName)</td>
+                                        <td>@Html.DisplayFor(modelItem => item.user.UserId)</td>
+                                        <td>@Html.DisplayFor(modelItem => item.DateOfSubscription)</td>
+                                        <td>@Html.DisplayFor(modelItem => item.ExpiryDate)</td>
+                                        <td>@Html.DisplayFor(modelItem => item.Status)</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const roleLabels = @Html.Raw(labelsJson);
+    const roleData = @Html.Raw(dataJson);
+
+    const ctxRole = document.getElementById('RoleChart').getContext('2d');
+    new Chart(ctxRole, {
+        type: 'doughnut',
+        data: {
+            labels: roleLabels,
+            datasets: [{
+                label: 'User Roles',
+                data: roleData,
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.6)',
+                    'rgba(54, 162, 235, 0.6)',
+                    'rgba(255, 206, 86, 0.6)',
+                    'rgba(75, 192, 192, 0.6)'
+                ],
+                borderColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(75, 192, 192, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'left'
+                }
+            }
+        }
+    });
+</script>

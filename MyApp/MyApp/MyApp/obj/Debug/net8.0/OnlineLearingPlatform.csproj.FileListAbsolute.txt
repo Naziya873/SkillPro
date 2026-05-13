@@ -1,0 +1,8 @@
+C:\Users\2407261\source\repos\MyApp\MyApp\MyApp\obj\Debug\net8.0\OnlineLearingPlatform.csproj.AssemblyReference.cache
+C:\Users\2407261\source\repos\MyApp\MyApp\MyApp\obj\Debug\net8.0\OnlineLearingPlatform.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\2407261\source\repos\MyApp\MyApp\MyApp\obj\Debug\net8.0\OnlineLearingPlatform.AssemblyInfoInputs.cache
+C:\Users\2407261\source\repos\MyApp\MyApp\MyApp\obj\Debug\net8.0\OnlineLearingPlatform.AssemblyInfo.cs
+C:\Users\2407261\source\repos\MyApp\MyApp\MyApp\obj\Debug\net8.0\OnlineLearingPlatform.csproj.CoreCompileInputs.cache
+C:\Users\2407261\source\repos\MyApp\MyApp\MyApp\obj\Debug\net8.0\OnlineLearingPlatform.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\2407261\source\repos\MyApp\MyApp\MyApp\obj\Debug\net8.0\OnlineLearingPlatform.RazorAssemblyInfo.cache
+C:\Users\2407261\source\repos\MyApp\MyApp\MyApp\obj\Debug\net8.0\OnlineLearingPlatform.RazorAssemblyInfo.cs

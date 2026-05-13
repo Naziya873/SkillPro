@@ -1,0 +1,32 @@
+﻿@using Newtonsoft.Json
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "~/Views/Shared/_LayoutContentProvider.cshtml";
+
+}
+
+<h2>ContentProvider Dashboard</h2>
+
+<div class="row mb-4">
+    
+    @* <h3>@ViewBag.UserRoles</h3> *@
+    <div class="col-md-3">
+        <div class="card bg-success text-white p-3">
+            <h5>Total Courses</h5>
+            <h3>@ViewBag.TotalCourses</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white p-3">
+            <h5>Subscribers</h5>
+            <h3> @ViewBag.TotalCategories</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-white p-3">
+            <h5>Content Providers</h5>
+            <h3>@ViewBag.TotalContentProviders</h3>
+        </div>
+    </div>
+</div>
+

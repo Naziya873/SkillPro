@@ -1,0 +1,145 @@
+﻿@model IEnumerable<MyApp.Models.Category>
+
+@{
+    ViewData["Title"] = "ExploreCourse";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var colors = new[] { "success", "danger", "warning", "orange", "teal", "pink" };
+    var i = 0;
+}
+
+<h2 class="text-center fw-bold my-5 text-gradient">@ViewData["Title"]</h2>
+
+<div class="container">
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            var color = colors[i % colors.Length];
+            i++;
+
+            <div class="col-md-4 mb-4">
+                <div class="card border-@color shadow-lg h-100">
+                    <div class="card-body">
+                        <h4 class="card-title text-center text-@color fw-bold">@item.CategoryName</h4>
+                        <p class="card-text text-muted">@item.CategoryDescription</p>
+
+                        <form action="/Courses/CategoryCourses" method="post" class="text-center mt-3">
+                            <input type="hidden" name="categoryId" value="@item.CategoryId" />
+                            <input type="submit" value="Course Details" class="btn btn-outline-@color px-4">
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .border-indigo {
+        border: 2px solid #6610f2;
+    }
+
+    .text-indigo {
+        color: #6610f2;
+    }
+
+    .btn-outline-indigo {
+        color: #6610f2;
+        border-color: #6610f2;
+    }
+
+        .btn-outline-indigo:hover {
+            background-color: #6610f2;
+            color: white;
+        }
+
+    .border-cyan {
+        border: 2px solid #17a2b8;
+    }
+
+    .text-cyan {
+        color: #17a2b8;
+    }
+
+    .btn-outline-cyan {
+        color: #17a2b8;
+        border-color: #17a2b8;
+    }
+
+        .btn-outline-cyan:hover {
+            background-color: #17a2b8;
+            color: white;
+        }
+
+    .border-violet {
+        border: 2px solid #8a2be2;
+    }
+
+    .text-violet {
+        color: #8a2be2;
+    }
+
+    .btn-outline-violet {
+        color: #8a2be2;
+        border-color: #8a2be2;
+    }
+
+        .btn-outline-violet:hover {
+            background-color: #8a2be2;
+            color: white;
+        }
+
+    .border-purple {
+        border: 2px solid #6f42c1;
+    }
+
+    .text-purple {
+        color: #6f42c1;
+    }
+
+    .btn-outline-purple {
+        color: #6f42c1;
+        border-color: #6f42c1;
+    }
+
+        .btn-outline-purple:hover {
+            background-color: #6f42c1;
+            color: white;
+        }
+
+    .border-lavender {
+        border: 2px solid #b57edc;
+    }
+
+    .text-lavender {
+        color: #b57edc;
+    }
+
+    .btn-outline-lavender {
+        color: #b57edc;
+        border-color: #b57edc;
+    }
+
+        .btn-outline-lavender:hover {
+            background-color: #b57edc;
+            color: white;
+        }
+
+    .border-sky {
+        border: 2px solid #87ceeb;
+    }
+
+    .text-sky {
+        color: #87ceeb;
+    }
+
+    .btn-outline-sky {
+        color: #87ceeb;
+        border-color: #87ceeb;
+    }
+
+        .btn-outline-sky:hover {
+            background-color: #87ceeb;
+            color: white;
+        }
+
+</style>

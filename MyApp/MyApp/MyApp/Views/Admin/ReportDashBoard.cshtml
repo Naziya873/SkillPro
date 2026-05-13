@@ -1,0 +1,92 @@
+﻿@using Newtonsoft.Json
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+
+    var userRoles = ViewBag.UserRoles as IEnumerable<dynamic>;
+    var labelsJson = "[]";
+    var dataJson = "[]";
+
+    if (userRoles != null)
+    {
+        labelsJson = JsonConvert.SerializeObject(userRoles.Select(r => (string)r.Role).ToList());
+        dataJson = JsonConvert.SerializeObject(userRoles.Select(r => (int)r.Count).ToList());
+    }
+}
+
+<h2>Admin Dashboard</h2>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white p-3">
+            <h5>Total Users</h5>
+            <h3>@ViewBag.TotalUsers</h3>
+        </div>
+    </div>
+    @* <h3>@ViewBag.UserRoles</h3> *@
+    <div class="col-md-3">
+        <div class="card bg-success text-white p-3">
+            <h5>Total Courses</h5>
+            <h3>@ViewBag.TotalCourses</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white p-3">
+            <h5>Subscribers</h5>
+            <h3>@ViewBag.TotalSubscribers</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-white p-3">
+            <h5>Content Providers</h5>
+            <h3>@ViewBag.TotalContentProviders</h3>
+        </div>
+    </div>
+</div>
+
+<hr />
+<h4>User Role Distribution</h4>
+<div style="width:300px ; height:300px">
+<canvas id="RoleChart"  ></canvas>
+</div>
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>console.log("chart object type:",typeof Chart);</script>
+
+<script>
+    const roleLabels = @Html.Raw(labelsJson);
+    const roleData = @Html.Raw(dataJson);
+
+    const ctxRole = document.getElementById('RoleChart').getContext('2d');
+    new Chart(ctxRole, {
+        type: 'doughnut',
+        data: {
+            labels: roleLabels,
+            datasets: [{
+                label: 'User Roles',
+                data: roleData,
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.6)',
+                    'rgba(54, 162, 235, 0.6)',
+                    'rgba(255, 206, 86, 0.6)',
+                    'rgba(75, 192, 192, 0.6)'
+                ],
+                borderColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(75, 192, 192, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'left'
+                }
+            }
+        }
+    });
+</script>

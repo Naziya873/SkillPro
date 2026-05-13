@@ -1,0 +1,63 @@
+﻿@model IEnumerable<MyApp.Models.Payment>
+
+@{
+    ViewData["Title"] = "Payment History";
+    Layout = "~/Views/Shared/_LayoutSubscriber.cshtml";
+}
+
+<h2 class="text-center fw-bold my-4 text-gradient">@ViewData["Title"]</h2>
+
+<div class="container">
+    <div class="table-responsive shadow-sm rounded-4">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.Id)</th>
+                    <th>@Html.DisplayNameFor(model => model.Price)</th>
+                    <th>@Html.DisplayNameFor(model => model.DateOfPayment)</th>
+                    <th>@Html.DisplayNameFor(model => model.PaymentMethod)</th>
+                    <th>@Html.DisplayNameFor(model => model.Status)</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.Id)</td>
+                        <td>₹@item.Price.ToString("F2")</td>
+                        <td>@item.DateOfPayment.ToString("dd MMM yyyy")</td>
+                        <td>@item.PaymentMethod</td>
+                        <td>
+                            <span class="badge bg-@(item.Status ? "success" : "secondary")">
+                                @(item.Status ? "Paid" : "Pending")
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <a class="btn btn-outline-primary btn-sm me-2" asp-controller="Subscriber" asp-action="Index">Home</a>
+                            <a class="btn btn-primary btn-sm" asp-controller="Courses" asp-action="ExploreCourse">View Courses</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .text-gradient {
+        background: linear-gradient(to right, #4f46e5, #06b6d4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .table th {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .badge {
+        font-size: 0.85rem;
+        padding: 0.4em 0.6em;
+    }
+</style>

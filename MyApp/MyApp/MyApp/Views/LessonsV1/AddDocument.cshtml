@@ -1,0 +1,23 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model MyApp.Models.Lesson
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_LayoutContentProvider.cshtml";
+}
+<form action="AddDocument" method="post" enctype="multipart/form-data">
+    <div class="form-group">
+        <div class="form-group"> 
+               <label asp-for="CourseId" class="control-label">CourseName</label> 
+               
+                <input asp-for="CourseId" class="form-control" value="@ViewBag.SelectedCourseId" /> 
+            </div>
+        <label class="control-label">Select Course Image</label>
+        <input type="file" name="documentFile" class="form-control" onchange="displayImg(event)" />
+        <span asp-validation-for="documentFile" class="text-danger" /></span>
+    </div>
+    <div class="form-group">
+        <input type="submit" value="Create" class="btn btn-primary" />
+    </div>
+</form>

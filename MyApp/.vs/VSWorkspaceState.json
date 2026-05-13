@@ -1,0 +1,10 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\MyApp",
+    "\\MyApp\\MyApp",
+    "\\MyApp\\MyApp\\Controllers"
+  ],
+  "SelectedNode": "\\MyApp\\MyApp\\Controllers\\UserController.cs",
+  "PreviewInSolutionExplorer": false
+}

@@ -1,0 +1,16 @@
+﻿
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_LayoutSubscriber.cshtml";
+}
+
+<div class="col-md-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-body text-center">
+            <i class="bi bi-journal-code fs-1 text-success"></i>
+            <h5 class="card-title mt-2">@ViewBag.Message</h5>
+            <a asp-controller="Subscribers" asp-action="Profile" class="btn btn-outline-success mt-2">Go</a>
+        </div>
+    </div>
+</div>

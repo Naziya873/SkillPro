@@ -1,0 +1,60 @@
+﻿@model IEnumerable<MyApp.Models.Subscription>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="text-primary">Subscriptions</h2>
+    <a asp-action="Create" class="btn btn-success">+ Create New</a>
+</div>
+<table class=" table table-striped table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.SubscriptionName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Description)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Price)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DurationInDays)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SubscriptionType)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.SubscriptionName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Price)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DurationInDays)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SubscriptionType)
+            </td>
+            <td>
+                    <a asp-action="Edit" asp-route-id="@item.SubscriptionId" class="btn btn-sm btn-outline-primary">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.SubscriptionId" class="btn btn-sm btn-outline-info">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.SubscriptionId" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

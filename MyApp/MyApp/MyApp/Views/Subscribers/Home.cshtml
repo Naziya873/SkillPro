@@ -1,0 +1,113 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- Hero Section -->
+<div class="container-fluid bg-light py-5 text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Empower Your Future with <span class="text-primary">MyApp</span></h1>
+        <p class="lead">Learn new skills online, anytime, anywhere from the best instructors.</p>
+        <a href="/User/Register" class="btn btn-primary btn-lg m-2">Get Started</a>
+        <a href="/Courses/ExploreCourse" class="btn btn-outline-secondary btn-lg m-2">Explore Courses</a>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="container py-5">
+    <div class="row text-center">
+        <div class="col-md-4 mb-4">
+            <i class="bi bi-laptop fs-1 text-primary"></i>
+            <h5 class="mt-3 fw-bold">Interactive Courses</h5>
+            <p>Learn through engaging videos, quizzes, and assignments.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+            <i class="bi bi-person-video3 fs-1 text-success"></i>
+            <h5 class="mt-3 fw-bold">Expert Instructors</h5>
+            <p>Courses taught by professionals with real-world experience.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+            <i class="bi bi-award fs-1 text-warning"></i>
+            <h5 class="mt-3 fw-bold">Certifications</h5>
+            <p>Receive certificates after course completion to boost your resume.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Popular Courses Preview -->
+@* <div class="bg-white py-5"> *@
+@*     <div class="container text-center"> *@
+@*         <h2 class="fw-bold mb-4">Popular Courses</h2> *@
+@*         <div class="row"> *@
+@*             <div class="col-md-4 mb-4"> *@
+@*                 <div class="card h-100 shadow-sm"> *@
+@*                     https://source.unsplash.com/400x250/?ai,ml" class="card-img-top" alt="Course"> *@
+@*                     <div class="card-body"> *@
+@*                         <h5 class="card-title">AI & Machine Learning</h5> *@
+@*                         <p class="card-text">Build intelligent applications with hands-on projects.</p> *@
+@*                     </div> *@
+@*                 </div> *@
+@*             </div> *@
+@*             <div class="col-md-4 mb-4"> *@
+@*                 <div class="card h-100 shadow-sm"> *@
+@*                     <img src="https://source.unsplash.com/400x250/?data" class="card-img-top" alt="Course"> *@
+@*                     <div class="card-body"> *@
+@*                         <h5 class="card-title">Data Science with Python</h5> *@
+@*                         <p class="card-text">Analyze and visualize data using Python libraries.</p> *@
+@*                     </div> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+@* </div> *@
+
+<!-- Testimonials Section -->
+@* <div class="bg-light py-5"> *@
+@*     <div class="container text-center"> *@
+@*         <h2 class="fw-bold mb-4">What Our Learners Say</h2> *@
+@*         <div class="row"> *@
+@*             <div class="col-md-4 mb-4"> *@
+@*                 <blockquote class="blockquote"> *@
+@*                     <p class="mb-0">"MyApp helped me land a job with their practical coding lessons."</p> *@
+@*                     <footer class="blockquote-footer">Anjali, Web Developer</footer> *@
+@*                 </blockquote> *@
+@*             </div> *@
+@*             <div class="col-md-4 mb-4"> *@
+@*                 <blockquote class="blockquote"> *@
+@*                     <p class="mb-0">"Great platform with expert instructors and well-structured courses."</p> *@
+@*                     <footer class="blockquote-footer">Rahul, Data Scientist</footer> *@
+@*                 </blockquote> *@
+@*             </div> *@
+@*             <div class="col-md-4 mb-4"> *@
+@*                 <blockquote class="blockquote"> *@
+@*                     <p class="mb-0">"The certification gave me a boost during interviews."</p> *@
+@*                     <footer class="blockquote-footer">Priya, Software Engineer</footer> *@
+@*                 </blockquote> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+@* </div> *@
+
+<!-- Call to Action -->
+<div class="bg-primary text-white text-center py-5">
+    <div class="container">
+        <h2 class="fw-bold">Start Learning Today!</h2>
+        <p>Join thousands of learners and accelerate your career with us.</p>
+        <a href="/Subscriptions/ViewSubscription" class="btn btn-light btn-lg">View Subscriptions</a>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white py-4 mt-5">
+    <div class="container text-center">
+        <p>&copy; @DateTime.Now.Year MyApp - Online Learning Platform. All rights reserved.</p>
+        <p>
+            <a href="/Home/Privacy" class="text-white text-decoration-none">Privacy Policy</a> |
+            <a href="/Home/Contact" class="text-white text-decoration-none">Contact Us</a>
+        </p>
+    </div>
+</footer>

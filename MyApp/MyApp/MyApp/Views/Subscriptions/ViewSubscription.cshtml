@@ -1,0 +1,35 @@
+﻿@model IEnumerable<MyApp.Models.Subscription>
+
+@{
+    ViewData["Title"] = "View";
+    Layout = "~/Views/Shared/_LayoutSubscriber.cshtml";
+}
+
+<div class="container py-5">
+    <h2 class="text-center fw-bold mb-5">Choose Your Plan</h2>
+    <div class="row g-4 justify-content-center">
+        @foreach (var item in Model)
+        {
+            var borderClass = item.SubscriptionName switch
+            {
+                "Bronze" => "border-primary text-primary",
+                "Silver" => "border-success text-success",
+                "Gold" => "border-warning text-warning",
+                _ => "border-secondary text-secondary"
+            };
+
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100 @borderClass.Replace("text-", "border-")">
+                    <div class="card-body text-center">
+                        <h4 class="card-title @borderClass">@item.SubscriptionName</h4>
+                        <p>@item.Description</p>
+                        <h3 class="@borderClass">₹@item.Price</h3>
+                        <p class="text-muted">Valid for @item.DurationInDays days</p>
+                        <a asp-controller="Subscriptions" asp-action="SubscribeNow" asp-route-id="@item.SubscriptionId"
+                           class="btn btn-outline-primary">Subscribe</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

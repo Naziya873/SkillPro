@@ -1,0 +1,124 @@
+wwwroot\CourseImages\ASP.NET CORE.png
+wwwroot\CourseImages\AWS.png
+wwwroot\CourseImages\azure devops.jpg
+wwwroot\CourseImages\bootstrap images.jfif
+wwwroot\CourseImages\c # logo final 2.jpg
+wwwroot\CourseImages\C # LOGO.png
+wwwroot\CourseImages\C logo final.jpg
+wwwroot\CourseImages\C#.png
+wwwroot\CourseImages\c_lang_image.jfif
+wwwroot\CourseImages\C++ logo.jpg
+wwwroot\CourseImages\C++_Logo.png
+wwwroot\CourseImages\Core Java.jpg
+wwwroot\CourseImages\Core Java.png
+wwwroot\CourseImages\Csharp_Logo.png
+wwwroot\CourseImages\CSS 1.jpg
+wwwroot\CourseImages\css image.png
+wwwroot\CourseImages\DATA SCIENCE.jpg
+wwwroot\CourseImages\Deep learning.png
+wwwroot\CourseImages\docker final.jpg
+wwwroot\CourseImages\DSA.png
+wwwroot\CourseImages\file_0000000047c061f98fa2cc0835c67467 1.png
+wwwroot\CourseImages\html logo.jfif
+wwwroot\CourseImages\HTML.jpg
+wwwroot\CourseImages\java logo.png
+wwwroot\CourseImages\jQuery-logo.png
+wwwroot\CourseImages\jQuery-logo-new.jpg
+wwwroot\CourseImages\jQuery-logo-new-updated.jpg
+wwwroot\CourseImages\js image.png
+wwwroot\CourseImages\JS.jpg
+wwwroot\CourseImages\Machine Learning.jpg
+wwwroot\CourseImages\NLP.png
+wwwroot\CourseImages\NODE JS.png
+wwwroot\CourseImages\Pandas.png
+wwwroot\CourseImages\python final 2.jpg
+wwwroot\CourseImages\REACT.png
+wwwroot\css\site.css
+wwwroot\favicon.ico
+wwwroot\Images\C# templet2.png
+wwwroot\Images\java templet1 - Copy.jpg
+wwwroot\Images\java templet1.jpg
+wwwroot\Images\java templet2.jpg
+wwwroot\Images\Python templet3.gif
+wwwroot\Images\Slide1.png
+wwwroot\Images\Slide2.png
+wwwroot\Images\Slide3.png
+wwwroot\Images\Slide4.png
+wwwroot\Images\Slide5.png
+wwwroot\js\site.js
+wwwroot\LessonDocument\Bootstrap 5 Documentation.pdf
+wwwroot\LessonsVideo\AWS Cloud Computing.mp4
+wwwroot\LessonsVideo\AWS EC2 Instance Types.mp4
+wwwroot\LessonsVideo\Bootstrap 5 Documentation.pdf
+wwwroot\LessonsVideo\c operators.mp4
+wwwroot\LessonsVideo\c-01-introduction-to-c-language-c-programming-tutorials-ytshorts.savetube.me 1.mp4
+wwwroot\LessonsVideo\c-02-low-level-vs-high-level-languages-machine-and-assembly-language-programming-in-c-ytshorts.savetube.me 1.mp4
+wwwroot\LessonsVideo\Data distribution.mp4
+wwwroot\LessonsVideo\HTML Tutorial for Beginners - 00 - Introduction to HTML.mp4
+wwwroot\LessonsVideo\Introduction to AWS.mp4
+wwwroot\LessonsVideo\introduction-to-python-programming-python-for-beginners-lec1-ytshorts.savetube.me.mp4
+wwwroot\LessonsVideo\machine leaning data distribution.mp4
+wwwroot\LessonsVideo\Machine learning Decision tree.mp4
+wwwroot\LessonsVideo\Machine lEARNING LOGISTIC Regression.mp4
+wwwroot\LessonsVideo\Python lists.mp4
+wwwroot\LessonsVideo\Python Operators.mp4
+wwwroot\LessonsVideo\Python Variables.mp4
+wwwroot\lib\bootstrap\dist\css\bootstrap.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
+wwwroot\lib\bootstrap\LICENSE
+wwwroot\lib\jquery\dist\jquery.js
+wwwroot\lib\jquery\dist\jquery.min.js
+wwwroot\lib\jquery\dist\jquery.min.map
+wwwroot\lib\jquery\LICENSE.txt
+wwwroot\lib\jquery-validation\dist\additional-methods.js
+wwwroot\lib\jquery-validation\dist\additional-methods.min.js
+wwwroot\lib\jquery-validation\dist\jquery.validate.js
+wwwroot\lib\jquery-validation\dist\jquery.validate.min.js
+wwwroot\lib\jquery-validation\LICENSE.md
+wwwroot\lib\jquery-validation-unobtrusive\jquery.validate.unobtrusive.js
+wwwroot\lib\jquery-validation-unobtrusive\jquery.validate.unobtrusive.min.js
+wwwroot\lib\jquery-validation-unobtrusive\LICENSE.txt
+wwwroot\siteimages\onlinelearning.png
+wwwroot\siteimages\webdevelopment.jpg

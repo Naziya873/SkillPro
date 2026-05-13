@@ -1,0 +1,55 @@
+﻿@model IEnumerable<MyApp.Models.Course>
+@{
+    ViewData["Title"] = "Courses";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="text-primary">Courses</h2>
+        <a asp-action="Create" class="btn btn-success">+ Create New</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.CourseName)</th>
+                    <th>@Html.DisplayNameFor(model => model.CourseDescription)</th>
+                    <th>@Html.DisplayNameFor(model => model.Status)</th>
+                    <th>@Html.DisplayNameFor(model => model.courseImage)</th>
+                    <th>@Html.DisplayNameFor(model => model.category)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(m => item.CourseName)</td>
+                        <td>@Html.DisplayFor(m => item.CourseDescription)</td>
+                        <td>@Html.DisplayFor(m => item.Status)</td>
+                        <td>
+                            @if (item.courseImage != null && !string.IsNullOrEmpty(item.courseImage.CourseImagePath))
+                            {
+                                <img src="@Url.Content(item.courseImage.CourseImagePath)" class="img-fluid rounded shadow-sm" style="max-height: 150px;" />
+                            }
+                            else
+                            {
+                                <span class="text-muted">No image</span>
+                            }
+                        </td>
+                        <td>@Html.DisplayFor(m => item.category.CategoryName)</td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <a asp-action="Edit" asp-route-id="@item.CourseId" class="btn btn-sm btn-outline-primary">Edit</a>
+                                <a asp-action="Details" asp-route-id="@item.CourseId" class="btn btn-sm btn-outline-info">Details</a>
+                                <a asp-action="Delete" asp-route-id="@item.CourseId" class="btn btn-sm btn-outline-danger">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
